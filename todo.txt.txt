@@ -1,0 +1,18 @@
+AWS Setup: 
+
+-Gruppe wurde erstellt. Alle bekommen bald ihr pw und IAM Account.
+-S3 Bucket erstellt
+-Athena muss noch erstellt werden
+
+Dateien:
+
+-Daten finden 
+
+Git:
+
+-sys-doc Ordner Umgebungen erstellen fürs Programmieren:
+		-Python
+		-SQL		
+
+-Latex Konzeptpapier hochladen
+
