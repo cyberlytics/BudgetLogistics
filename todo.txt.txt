@@ -3,16 +3,21 @@ AWS Setup:
 -Gruppe wurde erstellt. Alle bekommen bald ihr pw und IAM Account.
 -S3 Bucket erstellt
 -Athena muss noch erstellt werden
-
+-Die MVP schätze ich auf noch 10 stunden
 Dateien:
 
--Daten finden 
+-Daten finden
+-CSV beachten : Welche Daten sind Wichtig? --> Welche Spalten sind von bedeutung?
 
 Git:
 
 -sys-doc Ordner Umgebungen erstellen fürs Programmieren:
-		-Python
-		-SQL		
+		-Backend: Erstellen eines Python Scripts, dass die Dateien auf den S3-Bucket hochlädt (boto3-Library)
+			Funktion: -Die Rohdaten werden von der API abgeholt und in den S3 Bucket hochgeladen
+		-Frontend: Informieren, mit welchen Bausteinen, man die Dateien darstellen könnte --> Wahrscheinlich eine Art Dashboard
 
--Latex Konzeptpapier hochladen
+	
+
+-Latex Konzeptpapier hochladen und weiterschreiben:
+		
 
