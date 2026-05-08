@@ -175,8 +175,41 @@ Dieses Setup validiert die Machbarkeit einer hocheffizienten Analyse-Umgebung be
 \clearpage
 
 
-\section{Optional: Related Work}
-\lipsum[2]
+\section{Architektur}
+Die Architektur von \textbf{BudgetLogistics} folgt einem konsequenten Serverless-Ansatz. Ziel ist es, eine hochverfügbare Analyse-Umgebung zu betreiben, ohne die operative Last und die Kosten einer permanent laufenden Infrastruktur tragen zu müssen.
+
+\subsection{Technologie-Stack und Programmiersprachen}
+Die gesamte Plattform wird primär in \textbf{Python} entwickelt.
+ Python wurde als zentrale Sprache gewählt, da sie durch Bibliotheken wie \textit{Boto3}
+ (AWS SDK) eine nahtlose Integration in Cloud-Services bietet und gleichzeitig den Standard im Bereich Data Science und Logistik-Analytik darstellt.
+ Für die Datenabfragen wird ergänzend \textbf{SQL} eingesetzt, um die Performance von AWS Athena optimal zu nutzen.
+
+\subsection{Backend: Serverless Data Pipeline}
+
+// Erklärung der Backend Detailliert
+
+\subsection{Frontend: Interaktive Datenvisualisierung}
+Das Frontend bildet die Schnittstelle zwischen den komplexen Datenströmen und der geschäftlichen Entscheidungsebene. Hierzu wird das Framework \textbf{Streamlit} eingesetzt:
+\begin{itemize}
+    \item \textbf{Python-Native Entwicklung:} Streamlit erlaubt es, die gesamte Logik in Python zu halten. Dies beschleunigt den Entwicklungsprozess erheblich, da keine Trennung zwischen Backend-Skripten und Frontend-Code (wie z. B. JavaScript/React) nötig ist.
+    \item \textbf{Interaktive Widgets:} Es ermöglicht die einfache Implementierung von Filtern für Carrier, Routen oder Zeiträume, die in Echtzeit SQL-Queries an das Backend triggern.
+    \item \textbf{Data-Science-Kompatibilität:} Durch die native Unterstützung von Bibliotheken wie \textit{Pandas} und \textit{Plotly} können komplexe logistische Kennzahlen (z. B. Heatmaps für Verspätungen) ohne Performance-Verlust visualisiert werden.
+\end{itemize}
+
+\subsection{Design-Entscheidung: Verzicht auf Container}
+Ein zentrales Merkmal dieser Architektur ist der bewusste Verzicht auf Container-Technologien (wie Docker oder Kubernetes). Diese Entscheidung basiert auf folgenden Faktoren:
+\begin{enumerate}
+    \item \textbf{Kostenstruktur:} Container erfordern (auch in Fargate) oft eine Mindest-Laufzeit oder Cluster-Management-Gebühren. Unsere Serverless-Komponenten kosten bei Nicht-Nutzung exakt 0,00 €.
+    \item \textbf{Wartungsaufwand:} Ohne Container entfällt das Management von Images, Sicherheits-Patches für Betriebssysteme und die Orchestrierung.
+    \item \textbf{Skalierbarkeit:} Während Container eine "Warm-up"-Zeit haben, skalieren S3 und Athena unmittelbar mit der Datenmenge.
+\end{enumerate}
+
+\subsection{Entscheidung gegen NoSQL}
+Im Rahmen der Architektur-Evaluierung wurde der Einsatz von NoSQL-Datenbanken (z. B. Amazon DynamoDB) bewusst ausgeschlossen. Der primäre Grund liegt in der analytischen Ausrichtung des Projekts: 
+Während NoSQL-Systeme ihre Stärken in der schnellen Verarbeitung einzelner Transaktionen haben, erfordern Logistik-Analysen komplexe Aggregationen über große Datenmengen. \textbf{SQL (via Athena)} bietet hierfür eine überlegene Abfrage-Flexibilität bei gleichzeitig geringeren Kosten, da keine permanente Datenbank-Instanz unterhalten werden muss.
+
+\subsection{Begründung der Bausteinauswahl}
+Die Wahl der verwendeten Technologien fiel auf das Ökosystem von \textbf{Amazon Web Services (AWS)}, da dieser Provider sämtliche benötigten Bausteine — von der Speicherung (\textit{S3}) über die Katalogisierung (\textit{Glue}) bis zur Analyse (\textit{Athena}) — aus einer Hand zur Verfügung stellt. Diese hohe Integrationsdichte minimiert Kompatibilitätsprobleme, vereinfacht das Identitätsmanagement (IAM) und ermöglicht eine nahtlose Skalierung der gesamten Pipeline innerhalb einer einheitlichen Sicherheitsumgebung.
 
 \section{Optional: Functional Design}
 Before diving into a list of requirements, you might provide a narrative of your functional goals and context, if an adequate description exceeds the introduction section.
