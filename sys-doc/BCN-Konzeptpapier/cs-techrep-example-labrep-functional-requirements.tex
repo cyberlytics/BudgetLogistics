@@ -139,9 +139,41 @@ Dieser Technical Report dokumentiert die Konzeption und Realisierung einer skali
 Skalierbarkeit; Kosteneffizienz; Analysetiefe; Serverless.
 \end{IEEEkeywords}
 
-\section{Introduction}
-
+\section{Überblick}
+A. Motivation\\
 In der global vernetzten Wirtschaft bilden Logistikketten das Rückgrat des Welthandels. Die lückenlose Analyse dieser Warenströme ermöglicht es Unternehmen, ineffiziente Prozesse zu identifizieren und unerschlossene Marktpotenziale aufzudecken.
+Während der Bedarf an präzisen Datenanalysen exponentiell steigt, wächst auch die finanzielle Barriere für deren Umsetzung. Etablierte Analyse-Werkzeuge, wie das Bloomberg Terminal, sind mit jährlichen Kosten von über 25.000 USD pro Nutzer für viele Marktteilnehmer faktisch unbezahlbar.
+Diese finanzielle Exklusivität führt zu einer digitalen Kluft, in der kleine und mittelständische Unternehmen gegenüber Großkonzernen mit massiven IT-Budgets benachteiligt werden.
+
+Unternehmen benötigen eine transparente Entscheidungsgrundlage für ihre Lieferketten, stoßen jedoch auf folgende Hindernisse:
+\renewcommand{\labelenumi}{\theenumi)}
+\begin{enumerate}
+    \item Die Lizenzgebühren für professionelle Logistik-Suites übersteigen oft die potenziellen Einsparungen durch die Datenanalyse.
+    \item Die technische Komplexität bei der Zusammenführung heterogener Daten(z.B. Schiffs- und Flugdaten) erfordert teure Fachkräfte und Rechenkapazitäten.
+    \item Klassische On-Premise-Lösungen verursachen hohe Fixkosten.
+\end{enumerate}
+
+Durch diese Restriktionen bleiben geschäftskritische Anwendungsszenarien für viele Unternehmen unzugänglich. Die Plattform BudgetLogistics setzt hier an, um diese Hürden durch eine moderne Cloud-Architektur zu überwinden und folgende Use-Cases effizient abzubilden:
+\begin{enumerate} 
+\item \textbf{Carrier-Performance-Analyse:} Durch den Abgleich von geplanten Ankunftszeiten mit realen Zeitstempeln wird die Zuverlässigkeit von Logistikpartnern objektiv messbar. Dies ermöglicht eine datenbasierte Auswahl von Dienstleistern.
+\item \textbf{Dynamische Routen-Optimierung:} Die Zusammenführung multimodaler Datenströme erlaubt es, bei Störungen im Seeverkehr (z. B. Hafenblockaden) frühzeitig Ausweichszenarien über die Luftfracht zu evaluieren.
+\end{enumerate}
+
+BudgetLogistics beweist damit, dass professionelle Logistik-Analyse auch ohne hohe Lizenzkosten und mit minimalem Budget technisch umsetzbar ist.
+
+B. MVP (Minimal Viable Product)\\
+Das MVP umfasst folgende Anforderungen:
+\begin{enumerate}
+    \item \textbf{Daten-Ingestion \& Storage:} Automatisierter Upload lokaler Datensätze via \textit{Python (Boto3)} in einen \textit{Amazon S3} Data Lake zur Gewährleistung einer skalierbaren Datenhaltung.
+    \item \textbf{Serverless Data Lake:} Skalierbare und kosteneffiziente Datenhaltung auf Basis von \textit{Amazon S3}.
+    \item \textbf{Analytisches Processing:} Serverlose Metadaten-Katalogisierung durch \textit{AWS Glue} und SQL-gestützte Datenabfrage via \textit{Amazon Athena}.
+    \item \textbf{Webbasierte Visualisierung:} Interaktive Aufbereitung der Logistik-Metriken durch ein \textit{Streamlit-Dashboard}.
+    \item \textbf{Integrierte Governance:} Sicherstellung der Datenintegrität und Zugriffskontrolle über granulare \textit{IAM-Policies (JSON)}.
+\end{enumerate}
+
+Dieses Setup validiert die Machbarkeit einer hocheffizienten Analyse-Umgebung bei minimalen Fixkosten.
+\clearpage
+
 
 \section{Optional: Related Work}
 \lipsum[2]
