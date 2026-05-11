@@ -154,7 +154,7 @@ Unternehmen benötigen eine transparente Entscheidungsgrundlage für ihre Liefer
 \end{enumerate}
 
 Durch diese Restriktionen bleiben geschäftskritische Anwendungsszenarien für viele Unternehmen unzugänglich. Die Plattform BudgetLogistics setzt hier an, um diese Hürden durch eine moderne Cloud-Architektur zu überwinden und folgende Use-Cases effizient abzubilden:
-\begin{enumerate} 
+\begin{enumerate}
 \item \textbf{Carrier-Performance-Analyse:} Durch den Abgleich von geplanten Ankunftszeiten mit realen Zeitstempeln wird die Zuverlässigkeit von Logistikpartnern objektiv messbar. Dies ermöglicht eine datenbasierte Auswahl von Dienstleistern.
 \item \textbf{Dynamische Routen-Optimierung:} Die Zusammenführung multimodaler Datenströme erlaubt es, bei Störungen im Seeverkehr (z. B. Hafenblockaden) frühzeitig Ausweichszenarien über die Luftfracht zu evaluieren.
 \end{enumerate}
@@ -186,7 +186,18 @@ Die gesamte Plattform wird primär in \textbf{Python} entwickelt.
 
 \subsection{Backend: Serverless Data Pipeline}
 
-// Erklärung der Backend Detailliert
+Für das Projekt wird eine Datenbank der dänischen Regierung verwendet, die Daten zu Schiffsrouten enthält. Diese Daten werden vor dem Upload lokal bereinigt und einheitlich formatiert.
+
+Der Upload in die Cloud erfolgt mithilfe des Python-Frameworks Boto3, wodurch die Daten in einen Amazon Web Services S3 Bucket übertragen und dort gespeichert werden.
+
+Der S3 Bucket wird im Sinne eines Data Lakes genutzt und logisch in die Bereiche Rohdaten, verarbeitete Daten, analysierbare Daten und Analyseergebnisse strukturiert. Dabei liegt der Fokus des Projekts auf der Verarbeitung der Routingdaten zur anschließenden visuellen Darstellung.
+
+Die Metadaten aller Daten im S3-Bucket werden mit Hilfe eines AWS Glue Data Catalog gespeichert und zugänglich gemacht, jeweils für sowohl die rohen wie auch die kuratierten Daten. Die unveränderten Rohdaten werden z.B. im CSV-Format zur Nachvollziehbarkeit, Validierung und zum Debugging gespeichert. Zur eigentlichen Verwendung werden auf einem anderen Volume diese Daten in kuratierter Form im Format Parquet gespeichert und nach Jahr, Monat und Tag weiter partitioniert zur Reduktion der Datenmenge beim Zugriff.
+
+Parquet eignet sich hierfür technisch, da es so möglich ist nur auf die für das Frontend wichtigen Spalten zuzugreifen ohne Daten lesen zu müssen, die für die Anfrage unwichtig sind. Hierdurch wird das System performant und vor allem auch effizient und kostengünstig.
+
+Der Zugriff auf die kuratierten Daten erfolgt durch Amazons Athena in Verbindung mit dem Glue Data Catalog als serverloser SQL Query Engine. Da kein Server dauerhaft laufen muss und nur bei Anfragen aus dem Frontend eine Query durchgeführt werden muss bleiben die Fixkosten gering. Das Interpretieren erfolgt beim Lesen also als Schema-on-Read.
+
 
 \subsection{Frontend: Interaktive Datenvisualisierung}
 Das Frontend bildet die Schnittstelle zwischen den komplexen Datenströmen und der geschäftlichen Entscheidungsebene. Hierzu wird das Framework \textbf{Streamlit} eingesetzt:
@@ -205,7 +216,7 @@ Ein zentrales Merkmal dieser Architektur ist der bewusste Verzicht auf Container
 \end{enumerate}
 
 \subsection{Entscheidung gegen NoSQL}
-Im Rahmen der Architektur-Evaluierung wurde der Einsatz von NoSQL-Datenbanken (z. B. Amazon DynamoDB) bewusst ausgeschlossen. Der primäre Grund liegt in der analytischen Ausrichtung des Projekts: 
+Im Rahmen der Architektur-Evaluierung wurde der Einsatz von NoSQL-Datenbanken (z. B. Amazon DynamoDB) bewusst ausgeschlossen. Der primäre Grund liegt in der analytischen Ausrichtung des Projekts:
 Während NoSQL-Systeme ihre Stärken in der schnellen Verarbeitung einzelner Transaktionen haben, erfordern Logistik-Analysen komplexe Aggregationen über große Datenmengen. \textbf{SQL (via Athena)} bietet hierfür eine überlegene Abfrage-Flexibilität bei gleichzeitig geringeren Kosten, da keine permanente Datenbank-Instanz unterhalten werden muss.
 
 \subsection{Begründung der Bausteinauswahl}
