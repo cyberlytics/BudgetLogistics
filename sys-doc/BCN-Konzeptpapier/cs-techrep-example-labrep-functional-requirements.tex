@@ -198,13 +198,13 @@ Die gesamte Plattform wird primär in \textbf{Python} entwickelt.
 
 Für das Projekt wird eine Datenbank der dänischen Regierung verwendet, die Daten zu Schiffsrouten enthält \cite{AISData}. Diese Daten werden vor dem Upload lokal bereinigt und einheitlich formatiert.
 
-Der Upload in die Cloud erfolgt mithilfe des Python-Frameworks Boto3, wodurch die Daten in einen Amazon Web Services S3 Bucket übertragen und dort gespeichert werden.
+Der Upload in die Cloud erfolgt mithilfe des Python-Frameworks Boto3, wodurch die Daten in einen Amazon Web Services S3 Bucket übertragen und dort gespeichert werden \cite{Boto3S3Upload}.
 
 Der S3 Bucket wird im Sinne eines Data Lakes genutzt und logisch in die Bereiche Rohdaten, verarbeitete Daten, analysierbare Daten und Analyseergebnisse strukturiert. Dabei liegt der Fokus des Projekts auf der Verarbeitung der Routingdaten zur anschließenden visuellen Darstellung.
 
-Die Metadaten aller Daten im S3-Bucket werden mit Hilfe eines AWS Glue Data Catalog gespeichert und zugänglich gemacht, jeweils für sowohl die rohen wie auch die kuratierten Daten. Die unveränderten Rohdaten werden z.B. im CSV-Format zur Nachvollziehbarkeit, Validierung und zum Debugging gespeichert. Zur eigentlichen Verwendung werden auf einem anderen Volume diese Daten in kuratierter Form im Format Parquet gespeichert und nach Jahr, Monat und Tag weiter partitioniert zur Reduktion der Datenmenge beim Zugriff.
+Die Metadaten aller Daten im S3-Bucket werden mit Hilfe eines AWS Glue Data Catalog gespeichert und zugänglich gemacht, jeweils für sowohl die rohen wie auch die kuratierten Daten \cite{AWSGlueTables}. Die unveränderten Rohdaten werden z.B. im CSV-Format zur Nachvollziehbarkeit, Validierung und zum Debugging gespeichert. Zur eigentlichen Verwendung werden in einer separaten Zone des Data Lakes diese Daten in kuratierter Form im Format Parquet gespeichert und nach Jahr, Monat und Tag weiter partitioniert zur Reduktion der Datenmenge beim Zugriff \cite{AWSAthenaPartitions}.
 
-Parquet eignet sich hierfür technisch, da es so möglich ist nur auf die für das Frontend wichtigen Spalten zuzugreifen ohne Daten lesen zu müssen, die für die Anfrage unwichtig sind. Hierdurch wird das System performant und vor allem auch effizient und kostengünstig.
+Parquet eignet sich hierfür technisch, da es so möglich ist nur auf die für das Frontend wichtigen Spalten zuzugreifen ohne Daten lesen zu müssen, die für die Anfrage unwichtig sind \cite{ApacheParquetFormat,AWSAthenaColumnar}. Hierdurch wird das System performant und vor allem auch effizient und kostengünstig.
 
 Der Zugriff auf die kuratierten Daten erfolgt durch Amazons Athena in Verbindung mit dem Glue Data Catalog als serverloser SQL Query Engine. Da kein Server dauerhaft laufen muss und nur bei Anfragen aus dem Frontend eine Query durchgeführt werden muss bleiben die Fixkosten gering. Das Interpretieren erfolgt beim Lesen also als Schema-on-Read.
 
@@ -238,7 +238,7 @@ Die Wahl der Technologien fiel auf das Ökosystem von \textbf{Amazon Web Service
 \textbf{Ziel:} Quantifizierung der Liefertreue zur Optimierung der Partnerwahl.
 
 \begin{itemize}
-    \item \textbf{Ablauf:} 
+    \item \textbf{Ablauf:}
     \begin{enumerate}
         \item Nutzer selektiert Filterparameter (Zeitraum, Carrier) im Dashboard.
         \item Streamlit sendet eine optimierte SQL-Abfrage an AWS Athena.
