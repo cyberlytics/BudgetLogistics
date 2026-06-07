@@ -1,20 +1,36 @@
 import boto3
 
+#AKIA und ASIA sind verschiedene Session. Bei aws_session_token einfach ENTER drücken
 
-#https://docs.aws.amazon.com/boto3/latest/reference/services/sts.html
+
 def get_credentials_iam(session_name):
-        sts = boto3.client("sts",
-        aws_access_key_id=input("aws_access_key_id:"),
-        aws_secret_access_key=input("aws_secret_acces_key"),
-        aws_session_token=input("aws_session_token"))
+    aws_id = input("aws_access_key_id: ")
+    aws_secret = input("aws_secret_access_key: ")
+    aws_token = input("aws_session_token (Optional - bei ASIA): ")
+    
+    # AISA Filter
+    if not aws_token or aws_token.strip() == "":
+        aws_token = None
 
-        creds = sts.assume_role(
-        RoleArn = input("Hier bitte das Arn der zuständigen IAM Rolle eingeben:"),#hier muss der nutzer einen roleARN eingeben
+    # Verbindung zu STS aufbauen
+    sts = boto3.client("sts",
+        aws_access_key_id=aws_id,
+        aws_secret_access_key=aws_secret,
+        aws_session_token=aws_token
+    )
+
+    # Rolle abfragen und annehmen
+    # Rolle der ARN nehmen und nicht der Benutzer!!!!
+    role_arn = input("Hier bitte das Arn der zuständigen IAM Rolle eingeben: ")
+    
+    creds = sts.assume_role(
+        RoleArn=role_arn,
         RoleSessionName=session_name
-        )
+    )
 
-        access_key = creds["Credentials"]["AccessKeyId"]
-        secret_key = creds["Credentials"]["SecretAccessKey"]
-        session_token = creds["Credentials"]["SessionToken"]
+    # Die temporären Keys der ROLLE extrahieren
+    access_key = creds["Credentials"]["AccessKeyId"]
+    secret_key = creds["Credentials"]["SecretAccessKey"]
+    session_token = creds["Credentials"]["SessionToken"]
 
-        return access_key,secret_key,session_token
+    return access_key, secret_key, session_token
