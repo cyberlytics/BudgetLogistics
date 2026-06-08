@@ -1,0 +1,3 @@
+Alle Codes in diesem Ordner sind JSON-Dateien, die man als Benutzerrechte seiner IAM-User freischalten muss.
+Dazu bestimmt man die Richtlinien seiner Benutzer.
+Alle Rechte außer STSAssumeRole, wurden von Amazon schon geschrieben als Default und sind auswählbar.
