@@ -17,10 +17,10 @@ Willkommen im BudgetLogistics Analyse-Dashboard.
 
 Wähle links eine Seite aus:
 
-- **📊 Carrier-Pünktlichkeit**  Zuverlässigkeit von Logistikpartnern analysieren
-- **🗺️ Schiffspositionen**  AIS-Positionen auf der Karte visualisieren
-- **📋 Rohdaten**  Rohe AIS-Datensätze durchsuchen und exportieren
+- ** Carrier-Pünktlichkeit**  Zuverlässigkeit von Logistikpartnern analysieren
+- ** Schiffspositionen**  AIS-Positionen auf der Karte visualisieren
+- ** Rohdaten**  Rohe AIS-Datensätze durchsuchen und exportieren
 """)
 
 st.divider()
-st.caption("BudgetLogistics · OTH Amberg-Weiden · CyberLytics-Lab · 2026")
+st.caption("BudgetLogistics · OTH Amberg-Weiden · 2026")
