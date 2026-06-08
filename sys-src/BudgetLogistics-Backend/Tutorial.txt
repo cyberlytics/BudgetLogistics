@@ -1,0 +1,7 @@
+accesskey:AKIAZLGNHKJ5UEHFQWHI
+secretkey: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
+ENTER DRÜCKEN
+arn:aws:iam::642528006779:role/BudgetLogistics-Upload-Role
+ENTER DRÜCKEN 
+
+Datei sollte jetzt auf dem Bucket in AWS liegen! 
