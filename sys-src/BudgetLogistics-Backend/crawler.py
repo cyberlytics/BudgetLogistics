@@ -65,6 +65,7 @@ def start_and_monitor_crawler(crawler_name):
     else:
         # Limit
         print("Sicherheitsabbruch: Der Crawler braucht laenger als 7,5 Minuten oder reagiert nicht.")
+        return "Sicherheitsabbruch nach maximaler Versuchsanzahl"
 
 if __name__ == "__main__":
     # Name des Crawlers

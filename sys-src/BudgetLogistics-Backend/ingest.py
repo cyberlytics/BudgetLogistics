@@ -22,7 +22,7 @@ def upload_raw_data(local_csv_path, table_name="ship_routes"):
     except Exception as e:
         print("Fehler beim Lesen der CSV-Datei:")
         print(e)
-        return
+        return "read_csv Exception thrown"
 
     print("Konvertiere Daten in das Parquet-Format")
     
@@ -36,7 +36,7 @@ def upload_raw_data(local_csv_path, table_name="ship_routes"):
     except Exception as e:
         print("Fehler bei der Parquet-Konvertierung:")
         print(e)
-        return
+        return "to_parquet Exception thrown"
 
     print("Oeffne die AWS-Verbindung...")
     print("Bitte gib jetzt deine Keys und die Rollen-ARN im Terminal ein.")
