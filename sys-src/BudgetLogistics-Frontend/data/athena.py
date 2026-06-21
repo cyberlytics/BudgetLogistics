@@ -134,6 +134,152 @@ def get_real_carrier_summary(row_limit: int = 1000) -> pd.DataFrame:
     
     return summary
 
+#Das kann man ersetzen wenn man die ersten 3 mmsi ziffern nimmt und dann einfach das land anzeigen lässt wäre vielleicht besser ist nur eine dummy logik genau wie oben
+CARRIERS = ["Maersk", "MSC", "CMA CGM", "Hapag-Lloyd", "OOCL", "Evergreen", "Yang Ming", "ONE", "PIL", "ZIM"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+
+
+@st.cache_data(ttl=3600)
+def get_real_carrier_timeseries(row_limit: int = 1000) -> pd.DataFrame:
+    """
+    Holt AIS-Daten aus Athena und berechnet die monatliche Verspätung
+    pro Carrier für die Zeitreihen-Ansicht im Frontend.
+    """
+    client = get_athena_client()
+
+    query = f"SELECT mmsi, sog, timestamp FROM ais_data_parquet LIMIT {row_limit};"
+    query_id = execute_athena_query(client, query)
+    df = get_query_results(client, query_id)
+
+    df['mmsi'] = pd.to_numeric(df['mmsi'], errors='coerce').fillna(0).astype(int)
+    df['sog'] = pd.to_numeric(df['sog'], errors='coerce').fillna(15.0)
+    df['timestamp'] = pd.to_datetime(df['timestamp'], errors='coerce')
+
+    df['carrier'] = df['mmsi'].apply(lambda x: CARRIERS[x % len(CARRIERS)])
+    df['delay_min'] = (df['mmsi'] % 45) + np.where(df['sog'] < 10, 40, 0)
+    df['month_n'] = df['timestamp'].dt.month.fillna(1).astype(int)
+    df['month'] = df['month_n'].apply(lambda m: MONTHS[m - 1])
+
+    timeseries = df.groupby(['carrier', 'month', 'month_n']).agg(
+        delay=('delay_min', 'mean')
+    ).reset_index()
+
+    timeseries['delay'] = timeseries['delay'].round(0).astype(int)
+
+    return timeseries
+
+
+@st.cache_data(ttl=3600)
+def get_real_carrier_delay_distribution(row_limit: int = 1000) -> pd.DataFrame:
+    """
+    Holt AIS-Daten aus Athena und gibt die Verspaetung jeder einzelnen
+    Fahrt zurück fuer die Histogramm-Ansicht im Frontend.
+    """
+    client = get_athena_client()
+
+    query = f"SELECT mmsi, sog FROM ais_data_parquet LIMIT {row_limit};"
+    query_id = execute_athena_query(client, query)
+    df = get_query_results(client, query_id)
+
+    df['mmsi'] = pd.to_numeric(df['mmsi'], errors='coerce').fillna(0).astype(int)
+    df['sog'] = pd.to_numeric(df['sog'], errors='coerce').fillna(15.0)
+
+    df['carrier'] = df['mmsi'].apply(lambda x: CARRIERS[x % len(CARRIERS)])
+    df['delay'] = (df['mmsi'] % 45) + np.where(df['sog'] < 10, 40, 0)
+
+    return df[['carrier', 'delay']]
+
+
+@st.cache_data(ttl=3600)
+def get_real_carrier_routes(row_limit: int = 1000) -> pd.DataFrame:
+    """
+    Holt AIS-Daten aus Athena und berechnet die durchschnittliche
+    Verspätung pro Route und Carrier für das Frontend.
+    """
+    client = get_athena_client()
+
+    query = f"SELECT mmsi, sog FROM ais_data_parquet LIMIT {row_limit};"
+    query_id = execute_athena_query(client, query)
+    df = get_query_results(client, query_id)
+
+    df['mmsi'] = pd.to_numeric(df['mmsi'], errors='coerce').fillna(0).astype(int)
+    df['sog'] = pd.to_numeric(df['sog'], errors='coerce').fillna(15.0)
+
+    ROUTES = ["Hamburg - Kopenhagen", "Rotterdam - Oslo", "Kiel - Göteborg",
+              "Bremerhaven - Helsinki", "Antwerpen - Stockholm"]
+
+    df['carrier'] = df['mmsi'].apply(lambda x: CARRIERS[x % len(CARRIERS)])
+    df['route'] = df['mmsi'].apply(lambda x: ROUTES[x % len(ROUTES)])
+    df['delay_min'] = (df['mmsi'] % 45) + np.where(df['sog'] < 10, 40, 0)
+
+    routes = df.groupby(['carrier', 'route']).agg(
+        avg_delay=('delay_min', 'mean'),
+        trips=('mmsi', 'count')
+    ).reset_index()
+
+    routes['avg_delay'] = routes['avg_delay'].round(0).astype(int)
+
+    return routes
+
+
+@st.cache_data(ttl=3600)
+def get_real_ship_positions(row_limit: int = 500) -> pd.DataFrame:
+    """
+    Holt die aktuellen AIS-Schiffspositionen aus Athena für die
+    Karten-Ansicht im Frontend.
+    """
+    client = get_athena_client()
+
+    query = f"SELECT mmsi, latitude, longitude, sog, name FROM ais_data_parquet LIMIT {row_limit};"
+    query_id = execute_athena_query(client, query)
+    df = get_query_results(client, query_id)
+
+    df['latitude'] = pd.to_numeric(df['latitude'], errors='coerce')
+    df['longitude'] = pd.to_numeric(df['longitude'], errors='coerce')
+    df['sog'] = pd.to_numeric(df['sog'], errors='coerce').fillna(0.0)
+
+    df = df.dropna(subset=['latitude', 'longitude'])
+
+    df = df.rename(columns={'latitude': 'lat', 'longitude': 'lon', 'sog': 'speed'})
+    df['vessel'] = df['name'].fillna(df['mmsi'].astype(str)).replace('', pd.NA).fillna(df['mmsi'].astype(str))
+
+    return df[['lat', 'lon', 'speed', 'vessel']]
+
+
+@st.cache_data(ttl=3600)
+def get_real_raw_ais_records(row_limit: int = 1000) -> pd.DataFrame:
+    """
+    Holt unverarbeitete AIS-Rohdatensaetze aus Athena für die
+    Rohdaten-Ansicht im Frontend.
+    """
+    client = get_athena_client()
+
+    query = f"SELECT mmsi, sog, timestamp FROM ais_data_parquet LIMIT {row_limit};"
+    query_id = execute_athena_query(client, query)
+    df = get_query_results(client, query_id)
+
+    df['mmsi'] = pd.to_numeric(df['mmsi'], errors='coerce').fillna(0).astype(int)
+    df['sog'] = pd.to_numeric(df['sog'], errors='coerce').fillna(15.0)
+    df['timestamp'] = pd.to_datetime(df['timestamp'], errors='coerce')
+
+    ROUTES = ["Hamburg - Kopenhagen", "Rotterdam - Oslo", "Kiel - Göteborg",
+              "Bremerhaven - Helsinki", "Antwerpen - Stockholm"]
+
+    df['carrier'] = df['mmsi'].apply(lambda x: CARRIERS[x % len(CARRIERS)])
+    df['route'] = df['mmsi'].apply(lambda x: ROUTES[x % len(ROUTES)])
+    df['delay_min'] = (df['mmsi'] % 45) + np.where(df['sog'] < 10, 40, 0)
+    df['status'] = np.where(df['delay_min'] <= 10, 'Pünktlich', 'Verspätet')
+
+    df['geplant_ankunft'] = df['timestamp'].dt.strftime('%Y-%m-%d %H:%M')
+    df['actual_ankunft'] = df['geplant_ankunft']
+    df['fahrt_id'] = df['mmsi'].apply(lambda x: f"V{x}")
+
+    columns = ['fahrt_id', 'carrier', 'route', 'geplant_ankunft',
+               'actual_ankunft', 'delay_min', 'status']
+
+    return df[columns]
+
+
 if __name__ == "__main__":
     print("Teste die neue Frontend-Funktion...")
     
