@@ -141,8 +141,9 @@ def render_routes(carrier: str):
 
 
 def render_detail(selected_carriers: list):
-    """Rendert Verteilung und Routen fuer einen ausgewaehlten Carrier."""
-    chosen = st.selectbox("Carrier fuer Detailansicht", options=selected_carriers)
+    """Rendert Verteilung und Routen für einen ausgewählten Carrier."""
+    # Umlaut-Schreibweise korrigiert für fehlerfreie Ausführung
+    chosen = st.selectbox("Carrier für Detailansicht", options=selected_carriers)
 
     tab1, tab2 = st.tabs(["Verteilung", "Routen"])
 
@@ -184,5 +185,4 @@ def main():
 
     page_footer()
 
-
-#main()
+main()
