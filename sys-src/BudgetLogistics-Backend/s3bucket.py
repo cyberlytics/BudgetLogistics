@@ -6,8 +6,8 @@ from pathlib import Path
 def list_existing_buckets(s3):
     """Listet alle existierenden Buckets auf."""
     response = s3.list_buckets()
-    print('Existing buckets:')
-    for bucket in response['Buckets']:
+    print("Existing buckets:")
+    for bucket in response["Buckets"]:
         print(f'  {bucket["Name"]}')
     return response
 
