@@ -1,10 +1,11 @@
-from pages.carrier import render_kpi_section
+from pages.carrier import render_kpis#!
 from pages.carrier import render_sidebar
-from pages.carrier import render_comparison_chart
-from pages.carrier import render_detail_section
+from pages.carrier import render_comparison
+from pages.carrier import render_detail
 from pages import carrier
 import unittest
 from unittest.mock import Mock
+from unittest.mock import MagicMock
 from unittest.mock import patch
 
 
@@ -16,36 +17,42 @@ class Test_Carrier(unittest.TestCase):
         assert header_mock.call_count >= 1
         assert select_mock.call_count >= 1
 
-    @patch("pages.carrier.mean_delay")
-    @patch("pages.carrier.mean_on_time")
-    @patch("pages.carrier.total_trips")
-    def test_render_kpi_section(self,delay_mock,on_time_mock,trips_mock):
-        delay_mock.return_value = 0
-        on_time_mock.return_value = 0
-        trips_mock.return_value = 0
-        render_kpi_section(carrier.carrier_summary())
-        assert delay_mock.call_count >= 1
-        assert on_time_mock.call_count >= 1
-        assert trips_mock.call_count >= 1
+
+    @patch("pages.carrier.render_kpis.delay_tone")
+    @patch("pages.carrier.st")
+    @patch("pages.carrier.kpi_card")
+    def test_render_kpis(self,kpi_mock,st_mock,delay_mock):
+        df_mock = MagicMock()
+        #df_mock.mean.return_value = 0
+
+        st_mock.return_value = (Mock(),Mock(),Mock())
+
+        render_kpis(df_mock)
+
+        assert kpi_mock.call_count == 3
+
+
 
 
     @patch("pages.carrier.st")
     @patch("pages.carrier.px")
-    def test_render_comparison_chart(self,plotly_mock,streamlit_mock):
+    def test_render_comparison(self,plotly_mock,streamlit_mock):
         df_mock = Mock()
-        render_comparison_chart(df_mock)
+        render_comparison(df_mock)
         assert df_mock.sort_values.call_count == 1
 
-    @patch("pages.carrier.render_route_breakdown")
-    @patch("pages.carrier.render_delay_distribution")
-    @patch("pages.carrier.render_timeseries")
+    @patch("pages.carrier.render_routes")
+    @patch("pages.carrier.render_distribution")
+    @patch("pages.carrier.st.tabs")
     @patch("pages.carrier.st.selectbox")
-    def test_render_detail_section(self,select_mock,timeseries_mock,delay_mock,route_break_mock):
-        render_detail_section(Mock())
+    def test_render_detail(self,select_mock,tabs_mock,dist_mock,routes_mock):
+        tabs_mock.return_value = (MagicMock(),MagicMock())
 
-        assert timeseries_mock.call_count == 1
-        assert delay_mock.call_count == 1
-        assert route_break_mock.call_count == 1
+        render_detail(Mock())
+
+        assert dist_mock.call_count == 1
+        assert routes_mock.call_count == 1
+        assert select_mock.call_count == 1
 
 
     @patch("streamlit.multiselect")
