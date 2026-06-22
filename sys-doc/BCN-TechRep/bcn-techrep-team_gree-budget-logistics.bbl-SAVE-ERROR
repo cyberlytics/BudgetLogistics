@@ -1,0 +1,637 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{selfref}{report}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=bd6eb0aa93f40cbd032a84bfcf76d2f6}{%
+           family={Al-Ussta},
+           familyi={A\bibinithyphendelim U\bibinitperiod},
+           given={Harun},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a9d5f03ae3d3d4ceaae161799fd5019d}{%
+           family={Roeben},
+           familyi={R\bibinitperiod},
+           given={Georg},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ecdbe6b3cec8e158cb6e29075e12e5a7}{%
+           family={Spinko},
+           familyi={S\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=72fe0997f77d251d24689c23924fac04}{%
+           family={Wegel},
+           familyi={W\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bd1ba191d7e4b64680536df76aa16ae7}{%
+           family={Neumann},
+           familyi={N\bibinitperiod},
+           given={Christoph\bibnamedelima P.},
+           giveni={C\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {\cstechrepInstitution, \cstechrepDepartment}%
+      }
+      \strng{namehash}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{fullhash}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{fullhashraw}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{bibnamehash}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{authorbibnamehash}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{authornamehash}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{authorfullhash}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \strng{authorfullhashraw}{48f47e4b17d7f12cabe3cceefdb0a2eb}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{\cstechrepNumber}
+      \field{title}{\cstechrepTitleBib}
+      \field{type}{\cstechrepType}
+      \field{year}{2026}
+    \endentry
+    \entry{BloombergTerminal2024}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=fc267c6e47eefd44b6329eb4775c59ac}{%
+           family={{Bloomberg L.P.}},
+           familyi={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{fullhash}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{fullhashraw}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{bibnamehash}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{authorbibnamehash}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{authornamehash}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{authorfullhash}{fc267c6e47eefd44b6329eb4775c59ac}
+      \strng{authorfullhashraw}{fc267c6e47eefd44b6329eb4775c59ac}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.bloomberg.com/professional/solution/bloomberg-terminal/}}
+      \field{title}{Bloomberg Terminal -- Financial Data \& Analytics}
+      \field{year}{2024}
+    \endentry
+    \entry{DHL2024}{report}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=afd07c5e371e29ef8c2279960ed130e0}{%
+           family={{DHL Customer Solutions \& Innovation}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {DHL Trend Research}%
+      }
+      \strng{namehash}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{fullhash}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{fullhashraw}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{bibnamehash}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{authorbibnamehash}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{authornamehash}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{authorfullhash}{afd07c5e371e29ef8c2279960ed130e0}
+      \strng{authorfullhashraw}{afd07c5e371e29ef8c2279960ed130e0}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Bespricht die ökonomischen Hürden bei der Einführung neuer Technologien}
+      \field{title}{Next-Generation Wireless in Logistics}
+      \field{type}{techreport}
+      \field{urlday}{11}
+      \field{urlmonth}{5}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.dhl.com/global-en/home/insights-and-innovation/thought-leadership/trend-reports/next-generation-wireless-logistics.html
+      \endverb
+      \verb{url}
+      \verb https://www.dhl.com/global-en/home/insights-and-innovation/thought-leadership/trend-reports/next-generation-wireless-logistics.html
+      \endverb
+    \endentry
+    \entry{Putrama2024}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=feb175c084862a9699caaa5b5381edaa}{%
+           family={Putrama},
+           familyi={P\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d64d3dc2751d260738ecd1874b900d5d}{%
+           family={Martinek},
+           familyi={M\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{fullhash}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{fullhashraw}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{bibnamehash}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{authorbibnamehash}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{authornamehash}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{authorfullhash}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \strng{authorfullhashraw}{9fc62d742fcff1dd2a57e01a35cfae28}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Data in Brief}
+      \field{note}{DOI: 10.1016/j.dib.2024.110853. Behandelt die Integration heterogener Datenquellen.}
+      \field{title}{Heterogeneous data integration: Challenges and opportunities}
+      \field{volume}{56}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1016/j.dib.2024.110853
+      \endverb
+    \endentry
+    \entry{PANP23seccloudfogai}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=8c69691f5450a3a3bf0649a615d0655a}{%
+           family={Pakmehr},
+           familyi={P\bibinitperiod},
+           given={Amir},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=adbf9e3576153b69c281c0791ee63444}{%
+           family={A{ß}muth},
+           familyi={A\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bd1ba191d7e4b64680536df76aa16ae7}{%
+           family={Neumann},
+           familyi={N\bibinitperiod},
+           given={Christoph\bibnamedelima P.},
+           giveni={C\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a687f3f5f054f778935af76d0b5cdc12}{%
+           family={Pirkl},
+           familyi={P\bibinitperiod},
+           given={Gerald},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Nice, France}%
+      }
+      \strng{namehash}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{fullhash}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{fullhashraw}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{bibnamehash}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{authorbibnamehash}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{authornamehash}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{authorfullhash}{baa650dce5cf60afc583cda43a92b17c}
+      \strng{authorfullhashraw}{baa650dce5cf60afc583cda43a92b17c}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc of the 14th International Conference on Cloud Computing, GRIDs, and Virtualization (Cloud Computing 2023)}
+      \field{month}{6}
+      \field{title}{{Security Challenges for Cloud or Fog Computing-Based AI Applications}}
+      \field{year}{2023}
+      \field{pages}{21\bibrangedash 29}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.48550/arXiv.2310.19459
+      \endverb
+    \endentry
+    \entry{Flexport2024}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=29fada05f779dd95d18c9adca3ecfb35}{%
+           family={{Flexport Inc.}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{fullhash}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{fullhashraw}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{bibnamehash}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{authorbibnamehash}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{authornamehash}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{authorfullhash}{29fada05f779dd95d18c9adca3ecfb35}
+      \strng{authorfullhashraw}{29fada05f779dd95d18c9adca3ecfb35}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 11. Mai 2026. Zeigt den Enterprise-Ansatz mit umfassenden Lizenzmodellen.}
+      \field{title}{The Operating System for Global Trade}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.flexport.com/solutions/logistics-software/
+      \endverb
+      \verb{url}
+      \verb https://www.flexport.com/solutions/logistics-software/
+      \endverb
+    \endentry
+    \entry{ApacheSuperset2025}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f57c55dac81a8285538aae51dacc9857}{%
+           family={{The Apache Software Foundation}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{f57c55dac81a8285538aae51dacc9857}
+      \strng{fullhash}{f57c55dac81a8285538aae51dacc9857}
+      \strng{fullhashraw}{f57c55dac81a8285538aae51dacc9857}
+      \strng{bibnamehash}{f57c55dac81a8285538aae51dacc9857}
+      \strng{authorbibnamehash}{f57c55dac81a8285538aae51dacc9857}
+      \strng{authornamehash}{f57c55dac81a8285538aae51dacc9857}
+      \strng{authorfullhash}{f57c55dac81a8285538aae51dacc9857}
+      \strng{authorfullhashraw}{f57c55dac81a8285538aae51dacc9857}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 11. Mai 2026. Dokumentiert die Notwendigkeit einer persistenten Infrastruktur (Docker/Kubernetes).}
+      \field{title}{Apache Superset: Modern Data Exploration and Visualization}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://superset.apache.org/
+      \endverb
+      \verb{url}
+      \verb https://superset.apache.org/
+      \endverb
+    \endentry
+    \entry{AWSAthenaPricing2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 11. Mai 2026. Belegt die Kostenstruktur für serverlose Datenanalysen.}
+      \field{title}{Amazon Athena Pricing: Pay-per-query model}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://aws.amazon.com/athena/pricing/
+      \endverb
+      \verb{url}
+      \verb https://aws.amazon.com/athena/pricing/
+      \endverb
+    \endentry
+    \entry{MellGrance2011}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=eac098e5805fbc204d757a7083c69ac6}{%
+           family={Mell},
+           familyi={M\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f32f3f75de51838401f618755c8a6620}{%
+           family={Grance},
+           familyi={G\bibinitperiod},
+           given={Timothy},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{fullhash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{fullhashraw}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{bibnamehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authorbibnamehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authornamehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authorfullhash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authorfullhashraw}{d1f558bbc290d0967925307c14bc2d83}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NIST Special Publication}
+      \field{note}{Standardquelle für die Definition von 'Measured Service' (Kostenvariabilität).}
+      \field{title}{The NIST Definition of Cloud Computing}
+      \field{volume}{800}
+      \field{year}{2011}
+      \field{pages}{145}
+      \range{pages}{1}
+    \endentry
+    \entry{AISData}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6f54206bfe62079d541dc0cf39a472d2}{%
+           family={{Danish Maritime Authority}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{fullhash}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{fullhashraw}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{bibnamehash}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{authorbibnamehash}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{authornamehash}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{authorfullhash}{6f54206bfe62079d541dc0cf39a472d2}
+      \strng{authorfullhashraw}{6f54206bfe62079d541dc0cf39a472d2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 11. Mai 2026.}
+      \field{title}{AIS data}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.dma.dk/safety-at-sea/navigational-information/ais-data?
+      \endverb
+      \verb{url}
+      \verb https://www.dma.dk/safety-at-sea/navigational-information/ais-data?
+      \endverb
+    \endentry
+    \entry{Boto3S3Upload}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 12. Mai 2026.}
+      \field{title}{Uploading files - Boto3 Documentation}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html
+      \endverb
+      \verb{url}
+      \verb https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html
+      \endverb
+    \endentry
+    \entry{AWSGlueTables}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 12. Mai 2026.}
+      \field{title}{Working with tables in the AWS Glue Data Catalog}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://docs.aws.amazon.com/glue/latest/dg/tables-described.html
+      \endverb
+      \verb{url}
+      \verb https://docs.aws.amazon.com/glue/latest/dg/tables-described.html
+      \endverb
+    \endentry
+    \entry{AWSAthenaPartitions}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 12. Mai 2026.}
+      \field{title}{Partitioning data in Amazon Athena}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://docs.aws.amazon.com/athena/latest/ug/partitions.html
+      \endverb
+      \verb{url}
+      \verb https://docs.aws.amazon.com/athena/latest/ug/partitions.html
+      \endverb
+    \endentry
+    \entry{ApacheParquetFormat}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=8b499b5be8914246b406785e1327dbb3}{%
+           family={{Apache Software Foundation}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{fullhash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{fullhashraw}{8b499b5be8914246b406785e1327dbb3}
+      \strng{bibnamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorbibnamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authornamehash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorfullhash}{8b499b5be8914246b406785e1327dbb3}
+      \strng{authorfullhashraw}{8b499b5be8914246b406785e1327dbb3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 12. Mai 2026.}
+      \field{title}{Parquet File Format}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://parquet.apache.org/docs/file-format/
+      \endverb
+      \verb{url}
+      \verb https://parquet.apache.org/docs/file-format/
+      \endverb
+    \endentry
+    \entry{AWSAthenaColumnar}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{5}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 12. Mai 2026.}
+      \field{title}{Columnar storage formats}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html
+      \endverb
+      \verb{url}
+      \verb https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html
+      \endverb
+    \endentry
+    \entry{Streamlit2024}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e15ed7c9be906b7971c87f3bbc4b72bb}{%
+           family={{Snowflake Inc.}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{fullhash}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{fullhashraw}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{bibnamehash}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{authorbibnamehash}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{authornamehash}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{authorfullhash}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \strng{authorfullhashraw}{e15ed7c9be906b7971c87f3bbc4b72bb}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 11. Mai 2026. Belegt die Effizienzsteigerung bei der Entwicklung von Daten-Dashboards.}
+      \field{title}{Streamlit Documentation: A faster way to build and share data apps}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://docs.streamlit.io/
+      \endverb
+      \verb{url}
+      \verb https://docs.streamlit.io/
+      \endverb
+    \endentry
+    \entry{Plotly2024}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=f2e0fb4ad1c7b77b8dd7ad6ebee99279}{%
+           family={{Plotly Technologies Inc.}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{fullhash}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{fullhashraw}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{bibnamehash}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{authorbibnamehash}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{authornamehash}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{authorfullhash}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \strng{authorfullhashraw}{f2e0fb4ad1c7b77b8dd7ad6ebee99279}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Referenz für die Umsetzung interaktiver Visualisierungen in datenintensiven Anwendungen.}
+      \field{title}{Interactive Graphing Libraries for Python}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://plotly.com/python/
+      \endverb
+      \verb{url}
+      \verb https://plotly.com/python/
+      \endverb
+    \endentry
+    \entry{AWSServerless2024}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3eb2c1a57a8160029f036e3dcbf84bf1}{%
+           family={{Amazon Web Services}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{fullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{bibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorbibnamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authornamehash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhash}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \strng{authorfullhashraw}{3eb2c1a57a8160029f036e3dcbf84bf1}
+      \field{extraname}{6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Abgerufen am 11. Mai 2026.}
+      \field{title}{Serverless Computing - Operational and Economic Benefits}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://aws.amazon.com/serverless/
+      \endverb
+      \verb{url}
+      \verb https://aws.amazon.com/serverless/
+      \endverb
+    \endentry
+    \entry{Justy2023}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=536c193581ce891987c0f8610e03749e}{%
+           family={Justy},
+           familyi={J\bibinitperiod},
+           given={Théo},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cbc10ab2638cbfaae66a777e9cdcf6bf}{%
+           family={Pellegrin-Boucher},
+           familyi={P\bibinithyphendelim B\bibinitperiod},
+           given={Estelle},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{fullhash}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{fullhashraw}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{bibnamehash}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{authorbibnamehash}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{authornamehash}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{authorfullhash}{efd1c701a6cc1178ff94d7927b0421f1}
+      \strng{authorfullhashraw}{efd1c701a6cc1178ff94d7927b0421f1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Technovation}
+      \field{title}{On the edge of Big Data: Drivers and barriers to data analytics adoption in SMEs}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1016/j.technovation.2023.102715
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
