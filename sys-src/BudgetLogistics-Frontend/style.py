@@ -1,6 +1,5 @@
 import streamlit as st
 
-
 ACCENT      = "#2563EB"
 ACCENT_SOFT = "#1E3A5F"
 BG_CARD     = "#1E2D3D"
@@ -18,10 +17,7 @@ PLOTLY_GRID     = "#1E2D3D"
 
 
 def apply_global_css():
-    """Injiziert das globale CSS-Design-System in die Streamlit-App.
-
-    Definiert Farben, Typografie und Layout-Regeln die auf allen
-    Seiten konsistent verwendet werden.
+    """Sozusagen das CSS des Streamlits
     """
     st.markdown(
         """
@@ -95,6 +91,11 @@ def apply_global_css():
             margin: 1.75rem 0;
         }
 
+        /* Sidebar Navigations-Namen automatisch kapitalisieren */
+        [data-testid="stSidebarNav"] span {
+            text-transform: capitalize !important;
+        }
+
         /* Sidebar */
         [data-testid="stSidebar"] {
             background-color: #0A1628;
@@ -158,6 +159,50 @@ def apply_global_css():
             text-align: center;
             margin-top: 3rem;
         }
+
+        /* kleine Animation */
+        /* Das * sorgt dafür, dass auch alle Überschriften und Texte im Link sauber bleiben */
+        .dashboard-card-link, 
+        .dashboard-card-link:hover, 
+        .dashboard-card-link * {
+            text-decoration: none !important;
+            color: inherit !important;
+        }
+
+        .dashboard-card-link {
+            display: block;
+            width: 100%;
+        }
+
+        .dashboard-card {
+            background-color: #111F32;
+            border: 1px solid #1E3A5F;
+            border-radius: 12px;
+            padding: 2.5rem 1.75rem;
+            min-height: 640px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+            cursor: pointer;
+            
+            /* Sanfter Übergang beim Reingehn UND Rausgehn */
+            transition: transform 0.3s ease-in-out, 
+                        background-color 0.3s ease-in-out, 
+                        border-color 0.3s ease-in-out, 
+                        box-shadow 0.3s ease-in-out;
+            transform-origin: center;
+        }
+
+        /* Zustand WÄHREND des Hoverns */
+        .dashboard-card:hover {
+        //Soll größer werden und die Farbe ändern beim Hovern
+            transform: scale(1.04);          
+            background-color: #172A46;      
+            border-color: #2563EB;          
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); 
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -165,17 +210,6 @@ def apply_global_css():
 
 
 def kpi_card(label: str, value: str, tone: str = ""):
-    """Rendert eine einzelne KPI-Kachel mit Label und Wert.
-
-    Parameters
-    ----------
-    label : str
-        Beschriftung der Kennzahl, wird in Großbuchstaben angezeigt.
-    value : str
-        Anzuzeigender Wert, in Monospace-Schrift gesetzt.
-    tone : str
-        Optionaler Farbton: 'good', 'warn' oder 'bad'.
-    """
     st.markdown(
         f"""
         <div class="kpi-card">
@@ -188,7 +222,6 @@ def kpi_card(label: str, value: str, tone: str = ""):
 
 
 def page_footer():
-    """Rendert den einheitlichen Footer auf jeder Seite."""
     st.markdown(
         '<div class="footer">BudgetLogistics &middot; OTH Amberg-Weiden &middot; 2026</div>',
         unsafe_allow_html=True,
@@ -196,11 +229,6 @@ def page_footer():
 
 
 def plotly_layout(fig, title: str = ""):
-    """Wendet das einheitliche Plotly-Design auf eine Figure an.
-
-    Setzt Hintergrundfarben, Schriftart und Gitterlinien so,
-    dass alle Charts konsistent zum restlichen Dashboard aussehen.
-    """
     fig.update_layout(
         title=dict(text=title, font=dict(size=13, color=TEXT_MAIN)),
         paper_bgcolor=PLOTLY_PAPER_BG,
