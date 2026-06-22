@@ -14,7 +14,7 @@
 \cstechrepAuthorListBib{Harun Al-Ussta and Georg Roeben and Stefan Spinko and Daniel Wegel and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{BudgetLogistics\\ Kosteneffiziente serverlose Schiffsdatenanalyse auf AWS
+\cstechrepTitleTex{BudgetLogistics:\\ Kosteneffiziente serverlose Schiffsdatenanalyse auf AWS
 }
  % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
 \cstechrepTitleBib{{\cstechrepTitleTex}}
@@ -27,7 +27,7 @@
 \cstechrepType{Concept Paper}
 %\cstechrepType{Konzeptpapier} % DE
 \cstechrepYear{2026}
-\cstechrepMonth{3}
+\cstechrepMonth{6}
 \cstechrepNumber{CL-CP-\cstechrepYear{}-42}
 \cstechrepLang{english}  % en-US
 %\cstechrepLang{ngerman} % DE
@@ -252,7 +252,7 @@ Die Funktion \texttt{uploading\_file()} nutzt einen S3-Client, den Dateinamen un
 
 \subsubsection{Ingestion-Pipeline}
 
-TODO
+Als Übergangslösung zur initialen Daten-Zufuhr (Data Ingestion) wird ein lokales Skript genutzt, das mittels des AWS Software Development Kits (Boto3) die Routingdaten im Originalzustand erfasst. Die zugehörige Komponente ingest.py kann hierbei verwendet werden, um synthetische Datensätze (Fake-Daten) zu generieren und die Pipeline zu testen. Die Rohdaten verbleiben hierbei bewusst im CSV-Format, um eine lückenlose Historie für die Validierung und das spätere Debugging bereitzustellen.
 
 \subsubsection{Glue ETL-Job}
 
@@ -260,7 +260,20 @@ Der Glue ETL-Job \emph{csv-to-parquet} liest die Rohdaten aus den CSV-Dateien au
 
 \subsubsection{Glue Crawler}
 
-TODO
+Um die transformierten und im Parquet-Format hinterlegten Routingdaten für die serverlose Abfrage-Engine zugänglich zu machen, wird ein AWS Glue Crawler eingesetzt.
+
+Die zugehörige Backend-Komponente \texttt{crawler.py} steuert diesen Prozess automatisiert über das AWS SDK (\texttt{Boto3}), indem sie per API-Aufruf 
+das Start-Signal an den definierten Crawler (\texttt{budgetlogistics\_crawler}) 
+übermittelt. Der Crawler scannt daraufhin die neu erstellten Partitionen 
+im S3-Verzeichnis \path{processed/}, analysiert deren semantische Struktur 
+und aktualisiert den zentralen \emph{AWS Glue Data Catalog}. Da die Ausführung 
+von Cloud-Crawlern laufzeitabhängige Kosten verursacht, implementiert das 
+Skript eine automatisierte Statusüberwachung mit einer zeitbasierten 
+Schleife (Polling), die den Fortschritt alle 15~Sekunden prüft und nach 
+maximal 7,5~Minuten einen Sicherheitsabbruch erzwingt. Erst nach dem 
+erfolgreichen Abschluss des Crawling-Prozesses und der Bereitstellung 
+der aktualisierten Tabellenmetadaten im Data Catalog kann das Frontend 
+über Amazon Athena auf den neuesten Datenstand zugreifen.
 
 
 \subsection{Athena-Anbindung}
