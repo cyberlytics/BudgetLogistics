@@ -35,10 +35,10 @@ def load_local_image_base64(filename_without_ext):
 
 # Bilder laden
 img_carrier = load_local_image_base64("Carrierhomepage")
-img_location = load_local_image_base64("LocationHomepage")
+img_location = load_local_image_base64("Karte")
 img_rohdaten = load_local_image_base64("Rohdaten")
 
-# Zentrierter Titel- und Untertitelbereich
+# Titel
 st.markdown("""
 <div style="text-align: center; margin-top: 1.5rem; margin-bottom: 2rem;">
     <h1 style="font-size: 2.4rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.5rem;">
@@ -55,7 +55,7 @@ st.markdown("<hr style='border-color: #1E2D3D; margin-bottom: 2.5rem;'>", unsafe
 # 3 Spalten für die Feature-Karten
 col1, col2, col3 = st.columns(3)
 
-# Das saubere Template dockt direkt an das überarbeitete CSS in style.py an
+# Das saubere Template dockt direkt an das überarbeitete CSS in style.py an / Hintergrund
 card_template = (
     '<a href="{link}" class="dashboard-card-link">'
     '<div class="dashboard-card">'

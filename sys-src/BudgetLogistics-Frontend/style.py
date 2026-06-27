@@ -30,6 +30,28 @@ def apply_global_css():
             color: #E2E8F0;
         }
 
+        /* Globaler Tech-Netzwerk-Hintergrund für alle Seiten */
+        [data-testid="stAppViewContainer"] {
+            background-color: #0B132B !important;
+            background-image: 
+                radial-gradient(at 20% 20%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(30, 58, 95, 0.25) 0px, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
+            background-attachment: fixed !important;
+        }
+        
+        /* Macht den transparenten Streamlit-Überzug unsichtbar */
+        [data-testid="stHeader"], [data-testid="stApp"] {
+            background: transparent !important;
+        }
+
+        /* Textschatten für maximale Lesbarkeit über den Linien */
+        .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp span {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9) !important;
+        }
+
         /* Hauptcontainer */
         .block-container {
             padding: 2rem 2.5rem 4rem 2.5rem;
