@@ -215,22 +215,6 @@ def render_detail(selected_carriers: list):
     with tab2:
         render_routes(chosen)
 
-
-def render_export_section(df_filtered: pd.DataFrame):
-    """Ermöglicht den schnellen CSV-Download der gefilterten Übersicht."""
-    st.markdown("---")
-    st.markdown("### Daten-Export")
-    
-    # CSV-Konvertierung vorbereiten
-    csv = df_filtered.to_csv(index=False).encode('utf-8')
-    
-    st.download_button(
-        label="Aktuelle Übersicht als CSV herunterladen",
-        data=csv,
-        file_name="carrier_performance_export.csv",
-        mime="text/csv",
-    )
-
 #Main
 
 def main():
@@ -278,9 +262,6 @@ def main():
     st.markdown("<hr>", unsafe_allow_html=True)
     st.markdown("<h2>Detailansicht</h2>", unsafe_allow_html=True)
     render_detail(selected)
-
-    # Export-Sektion am Seitenende
-    render_export_section(df_filtered)
 
     page_footer()
 
