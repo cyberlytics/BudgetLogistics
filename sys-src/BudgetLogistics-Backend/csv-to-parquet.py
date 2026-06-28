@@ -63,26 +63,15 @@ def run():
                                                                   ("col25", "long", "antenna_to_starboard", "long")],
                                                         transformation_ctx="ChangeSchema_node1781448377640")
 
-    # Script generated for node SQL Query
+    # Bugfix: Uneinhetiliche Längen wurden nicht gelesen
     SqlQuery32 = '''
-                 SELECT *,
-                        substring(timestamp, 7, 4) as year,
-           substring(timestamp, 4, 2) as month,
-           substring(timestamp, 1, 2) as day
-                 FROM myDataSource \
-                 '''
-    SQLQuery_node1781449042967 = sparkSqlQuery(glueContext, query=SqlQuery32,
-                                               mapping={"myDataSource": ChangeSchema_node1781448377640},
-                                               transformation_ctx="SQLQuery_node1781449042967")
-# Bugfix: Uneinhetiliche Längen wurden nicht gelesen
-SqlQuery32 = '''
-SELECT *,
-    year(to_date(timestamp, 'dd.MM.yyyy')) as year,
-    month(to_date(timestamp, 'dd.MM.yyyy')) as month_n,
-    date_format(to_date(timestamp, 'dd.MM.yyyy'), 'MMM') as month
-FROM my_data_table
-'''
-SQLQuery_node1781449042967 = sparkSqlQuery(glueContext, query = SqlQuery32, mapping = {"myDataSource":ChangeSchema_node1781448377640}, transformation_ctx = "SQLQuery_node1781449042967")
+    SELECT *,
+        year(to_date(timestamp, 'dd.MM.yyyy')) as year,
+        month(to_date(timestamp, 'dd.MM.yyyy')) as month_n,
+        date_format(to_date(timestamp, 'dd.MM.yyyy'), 'MMM') as month
+    FROM myDataSource
+    '''
+    SQLQuery_node1781449042967 = sparkSqlQuery(glueContext, query = SqlQuery32, mapping = {"myDataSource":ChangeSchema_node1781448377640}, transformation_ctx = "SQLQuery_node1781449042967")
 
     # Script generated for node Amazon S3
     EvaluateDataQuality().process_rows(frame=SQLQuery_node1781449042967, ruleset=DEFAULT_DATA_QUALITY_RULESET,
