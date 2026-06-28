@@ -219,7 +219,7 @@ def render_detail(selected_carriers: list):
 def render_export_section(df_filtered: pd.DataFrame):
     """Ermöglicht den schnellen CSV-Download der gefilterten Übersicht."""
     st.markdown("---")
-    st.markdown("### 📥 Daten-Export")
+    st.markdown("### Daten-Export")
     
     # CSV-Konvertierung vorbereiten
     csv = df_filtered.to_csv(index=False).encode('utf-8')
@@ -287,5 +287,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-if __name__ == "__main__":
-    main()
