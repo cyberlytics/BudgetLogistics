@@ -6,6 +6,7 @@
       <sourceFolder url="file://$MODULE_DIR$/sys-src/BudgetLogistics-Backend-Test" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/sys-src/BudgetLogistics-Frontend" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/sys-src/BudgetLogistics-Frontend-Test" isTestSource="true" />
+      <excludeFolder url="file://$MODULE_DIR$/sys-src/BudgetLogistics-Frontend/venv" />
     </content>
     <orderEntry type="jdk" jdkName="Python 3.12" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />

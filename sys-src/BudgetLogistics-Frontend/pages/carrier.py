@@ -284,6 +284,8 @@ def main():
 
     page_footer()
 
+if __name__ == "__main__":
+    main()
 
 if __name__ == "__main__":
     main()

@@ -1,6 +1,11 @@
 from unittest.mock import Mock
+from unittest.mock import MagicMock
 from unittest.mock import patch
 import unittest
+
+import sys
+sys.modules["streamlit"] = MagicMock()
+
 from style import apply_global_css
 from style import kpi_card
 from style import page_footer
