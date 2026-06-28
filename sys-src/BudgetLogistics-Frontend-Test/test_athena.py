@@ -2,6 +2,10 @@ from unittest.mock import Mock
 from unittest.mock import MagicMock
 from unittest.mock import patch
 import unittest
+
+import sys
+sys.modules["streamlit"] = MagicMock()
+
 from data.athena import execute_athena_query
 from data.athena import get_query_results
 
@@ -26,4 +30,4 @@ class Test_Athena(unittest.TestCase):
 
         get_query_results(response_mock,Mock())
 
-        assert dataframe_mock.call_count == 1#testen ob dataframe returned? und vielleicht fehlschlag?
+        assert dataframe_mock.call_count == 1

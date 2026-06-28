@@ -185,4 +185,5 @@ def main():
 
     page_footer()
 
-main()
+if __name__ == "__main__":
+    main()
