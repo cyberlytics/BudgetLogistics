@@ -32,13 +32,13 @@ AWSGlueDataCatalog_node1781448320368 = glueContext.create_dynamic_frame.from_cat
 # Script generated for node Change Schema
 ChangeSchema_node1781448377640 = ApplyMapping.apply(frame=AWSGlueDataCatalog_node1781448320368, mappings=[("col0", "string", "timestamp", "string"), ("col1", "string", "type_of_mobile", "string"), ("col2", "long", "mmsi", "long"), ("col3", "double", "latitude", "double"), ("col4", "double", "longitude", "double"), ("col5", "string", "navigational_status", "string"), ("col6", "double", "rot", "double"), ("col7", "double", "sog", "double"), ("col8", "double", "cog", "double"), ("col9", "long", "heading", "long"), ("col10", "string", "imo", "string"), ("col11", "string", "callsign", "string"), ("col12", "string", "name", "string"), ("col13", "string", "ship_type", "string"), ("col14", "string", "cargo_type", "string"), ("col15", "long", "width", "long"), ("col16", "long", "length", "long"), ("col17", "string", "position_fixing_device", "string"), ("col18", "double", "draught", "double"), ("col19", "string", "destination", "string"), ("col20", "string", "eta", "string"), ("col21", "string", "data_source_type", "string"), ("col22", "long", "antenna_to_bow", "long"), ("col23", "long", "antenna_to_stern", "long"), ("col24", "long", "antenna_to_port", "long"), ("col25", "long", "antenna_to_starboard", "long")], transformation_ctx="ChangeSchema_node1781448377640")
 
-# Script generated for node SQL Query
+# Bugfix: Uneinhetiliche Längen wurden nicht gelesen
 SqlQuery32 = '''
 SELECT *,
-       substring(timestamp, 7, 4) as year,
-       substring(timestamp, 4, 2) as month,
-       substring(timestamp, 1, 2) as day
-FROM myDataSource
+    year(to_date(timestamp, 'dd.MM.yyyy')) as year,
+    month(to_date(timestamp, 'dd.MM.yyyy')) as month_n,
+    date_format(to_date(timestamp, 'dd.MM.yyyy'), 'MMM') as month
+FROM my_data_table
 '''
 SQLQuery_node1781449042967 = sparkSqlQuery(glueContext, query = SqlQuery32, mapping = {"myDataSource":ChangeSchema_node1781448377640}, transformation_ctx = "SQLQuery_node1781449042967")
 
