@@ -1,5 +1,3 @@
-from getpass import fallback_getpass
-
 import boto3
 import streamlit as st
 import time
