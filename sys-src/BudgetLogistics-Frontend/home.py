@@ -58,7 +58,7 @@ card_template = (
     '<img src="{image_data}" style="max-height: 220px; max-width: 100%; object-fit: contain; border-radius: 8px;" alt="{title}" />'
     '</div>'
     '</div>'
-    '<p style="color: #94A3B8; font-size: 0.85rem; line-height: 1.6; margin: 0; text-align: left; width: 100%;">{desc}</p>'
+    '<p class="dashboard-card-desc">{desc}</p>'
     '</div>'
 )
 
@@ -80,7 +80,7 @@ with col2:
         title="Schiffspositionen",
         slogan="Sichtbarkeit schafft strategische Handlungsfähigkeit.",
         image_data=img_location,
-        desc="Überwachen Sie die Schiffsbewegungen in der Nord- und Ostsee über präzise"
+        desc="Überwachen Sie nordatlantische Schiffsbewegungen über präzise"
         " Geokoordinaten und Dichte-Heatmaps. Durch die lückenlose Verfolgung sichern"
         " Sie die Transparenz ab und steuern bei Zwischenfällen proaktiv gegen, bevor operative Engpässe entstehen."
     ), unsafe_allow_html=True)

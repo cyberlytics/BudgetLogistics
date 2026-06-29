@@ -201,12 +201,13 @@ def apply_global_css():
             border: 1px solid #1E3A5F;
             border-radius: 12px;
             padding: 2.5rem 1.75rem;
-            min-height: 640px;
+            height: 640px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            justify-content: space-between;
+            justify-content: flex-start;
+            overflow: hidden;
             cursor: pointer;
             
             /* Sanfter Übergang beim Reingehn UND Rausgehn */
@@ -215,6 +216,20 @@ def apply_global_css():
                         border-color 0.3s ease-in-out, 
                         box-shadow 0.3s ease-in-out;
             transform-origin: center;
+        }
+
+        .dashboard-card-desc {
+            color: #94A3B8;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin: 0;
+            text-align: left;
+            width: 100%;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 7;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         /* Zustand WÄHREND des Hoverns */
