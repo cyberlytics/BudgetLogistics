@@ -80,7 +80,7 @@ with col2:
         title="Schiffspositionen",
         slogan="Sichtbarkeit schafft strategische Handlungsfähigkeit.",
         image_data=img_location,
-        desc="Überwachen Sie nordatlantische Schiffsbewegungen über präzise"
+        desc="Überwachen Sie die Schiffsbewegungen in der Nord- und Ostsee über präzise"
         " Geokoordinaten und Dichte-Heatmaps. Durch die lückenlose Verfolgung sichern"
         " Sie die Transparenz ab und steuern bei Zwischenfällen proaktiv gegen, bevor operative Engpässe entstehen."
     ), unsafe_allow_html=True)
